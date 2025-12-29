@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <title>关于我们的一些事实</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <style>
     body {
       margin: 0;
@@ -12,43 +13,115 @@
       color: #fff;
       text-align: center;
       padding: 60px 20px;
+      overflow-x: hidden;
     }
+
     h1 {
       font-size: 30px;
       margin-bottom: 12px;
     }
+
     .subtitle {
       opacity: 0.75;
       font-size: 14px;
       margin-bottom: 50px;
     }
+
     .section {
       margin: 60px 0;
+      position: relative;
+      z-index: 1;
     }
+
     .label {
       font-size: 14px;
       opacity: 0.75;
       margin-bottom: 8px;
     }
+
     .number {
       font-size: 42px;
       font-weight: 700;
       margin: 10px 0;
     }
+
     .desc {
       font-size: 14px;
       opacity: 0.8;
       line-height: 1.8;
       margin-top: 8px;
     }
+
     .hint {
       margin-top: 60px;
       font-size: 12px;
       opacity: 0.5;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ===== 爱心背景 ===== */
+    .hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      width: 14px;
+      height: 14px;
+      background: rgba(255, 120, 180, 0.35);
+      transform: rotate(45deg);
+      animation: floatUp linear infinite;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      background: inherit;
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      top: -7px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: -7px;
+      top: 0;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(45deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.6;
+      }
+      100% {
+        transform: translateY(-120vh) rotate(45deg);
+        opacity: 0;
+      }
     }
   </style>
 </head>
+
 <body>
+
+<!-- 爱心背景容器 -->
+<div class="hearts" id="hearts"></div>
 
 <h1>我们，从第一条消息开始</h1>
 <div class="subtitle">
@@ -117,39 +190,61 @@
 </div>
 
 <script>
-const data = {
-  startDate: "2022-05-01",
-  endDate: "2025-12-01",
-  totalMessages: 18234,
-  voiceSeconds: 54230
-};
+  const data = {
+    startDate: "2022-05-01",
+    endDate: "2025-12-01",
+    totalMessages: 18234,
+    voiceSeconds: 54230
+  };
 
-const start = new Date(data.startDate);
-const end = new Date(data.endDate);
-const days = Math.floor((end - start) / (1000 * 60 * 60 * 24));
+  const start = new Date(data.startDate);
+  const end = new Date(data.endDate);
+  const days = Math.floor((end - start) / (1000 * 60 * 60 * 24));
 
-function animateValue(id, start, end, duration) {
-  const range = end - start;
-  let startTime = null;
-  function step(timestamp) {
-    if (!startTime) startTime = timestamp;
-    const progress = Math.min((timestamp - startTime) / duration, 1);
-    document.getElementById(id).innerText =
-      Math.floor(progress * range + start);
-    if (progress < 1) {
-      requestAnimationFrame(step);
+  function animateValue(id, start, end, duration) {
+    const range = end - start;
+    let startTime = null;
+
+    function step(timestamp) {
+      if (!startTime) startTime = timestamp;
+      const progress = Math.min((timestamp - startTime) / duration, 1);
+      document.getElementById(id).innerText =
+        Math.floor(progress * range + start);
+      if (progress < 1) requestAnimationFrame(step);
     }
+
+    requestAnimationFrame(step);
   }
-  requestAnimationFrame(step);
-}
 
-animateValue("days", 0, days, 1800);
-animateValue("totalMessages", 0, data.totalMessages, 1800);
+  animateValue("days", 0, days, 1800);
+  animateValue("totalMessages", 0, data.totalMessages, 1800);
 
-const hours = Math.floor(data.voiceSeconds / 3600);
-const minutes = Math.floor((data.voiceSeconds % 3600) / 60);
-document.getElementById("voiceTime").innerText =
-  hours + " 小时 " + minutes + " 分钟";
+  const hours = Math.floor(data.voiceSeconds / 3600);
+  const minutes = Math.floor((data.voiceSeconds % 3600) / 60);
+  document.getElementById("voiceTime").innerText =
+    hours + " 小时 " + minutes + " 分钟";
+
+  /* ===== 爱心生成逻辑 ===== */
+  const heartContainer = document.getElementById("hearts");
+
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+
+    const size = Math.random() * 6 + 10;
+    heart.style.width = size + "px";
+    heart.style.height = size + "px";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = Math.random() * 10 + 12 + "s";
+    heart.style.opacity = Math.random() * 0.4 + 0.2;
+
+    heartContainer.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 22000);
+  }
+
+  setInterval(createHeart, 800);
 </script>
 
 </body>
