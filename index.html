@@ -1,164 +1,122 @@
 <!DOCTYPE html>
 <html lang="zh">
 <head>
-<meta charset="UTF-8">
-<title>我们 · 年度聊天报告</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: "PingFang SC","Helvetica Neue",Arial;
-  background: linear-gradient(180deg,#0f0c29,#302b63,#24243e);
-  color: #fff;
-  overflow-x: hidden;
-}
-.page {
-  min-height: 100vh;
-  padding: 64px 26px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  position: relative;
-}
-.title {
-  font-size: 32px;
-  font-weight: 700;
-  margin-bottom: 14px;
-}
-.subtitle {
-  font-size: 14px;
-  opacity: 0.7;
-  line-height: 1.8;
-}
-.big {
-  font-size: 46px;
-  font-weight: 700;
-  margin: 22px 0;
-}
-.desc {
-  font-size: 15px;
-  opacity: 0.85;
-  line-height: 1.9;
-}
-.hint {
-  margin-top: 48px;
-  font-size: 12px;
-  opacity: 0.5;
-}
-.divider {
-  height: 1px;
-  background: rgba(255,255,255,0.15);
-  margin: 30px 0;
-}
-
-/* 爱心样式（极低调） */
-.heart {
-  position: fixed;
-  top: -20px;
-  font-size: 14px;
-  opacity: 0.15;
-  animation: fall linear infinite;
-  pointer-events: none;
-}
-@keyframes fall {
-  from { transform: translateY(-20px); }
-  to   { transform: translateY(110vh); }
-}
-</style>
+  <meta charset="UTF-8">
+  <title>关于我们的一些事实</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      font-family: "PingFang SC", "Helvetica Neue", Arial;
+      background: radial-gradient(circle at top, #3a1c71, #1a1a2e, #000);
+      color: #fff;
+      text-align: center;
+      padding: 60px 20px;
+    }
+    h1 {
+      font-size: 30px;
+      margin-bottom: 12px;
+    }
+    .subtitle {
+      opacity: 0.75;
+      font-size: 14px;
+      margin-bottom: 50px;
+    }
+    .section {
+      margin: 60px 0;
+    }
+    .label {
+      font-size: 14px;
+      opacity: 0.75;
+      margin-bottom: 8px;
+    }
+    .number {
+      font-size: 42px;
+      font-weight: 700;
+      margin: 10px 0;
+    }
+    .desc {
+      font-size: 14px;
+      opacity: 0.8;
+      line-height: 1.8;
+      margin-top: 8px;
+    }
+    .hint {
+      margin-top: 60px;
+      font-size: 12px;
+      opacity: 0.5;
+    }
+  </style>
 </head>
-
 <body>
 
-<!-- 封面 -->
-<section class="page">
-  <div class="title">我们 · 年度聊天报告</div>
-  <div class="subtitle">
-    本报告基于真实数据生成<br>
-    但结论，带有明显偏向
-  </div>
-  <div class="hint">向下滑动，开始阅读</div>
-</section>
+<h1>我们，从第一条消息开始</h1>
+<div class="subtitle">
+  有些事情，不需要被记住<br>
+  但它们，确实发生过
+</div>
 
-<!-- 总览 -->
-<section class="page">
-  <div class="subtitle">统计周期</div>
-  <div class="big" id="days">0</div>
+<div class="section">
+  <div class="label">从 2022-05-01 到 2025-12-01</div>
+  <div class="number" id="days">0</div>
   <div class="desc">
     天<br>
-    我们持续选择彼此
+    我们没有错过彼此
   </div>
-</section>
+</div>
 
-<!-- 消息 -->
-<section class="page">
-  <div class="big" id="totalMessages">0</div>
+<div class="section">
+  <div class="number" id="totalMessages">0</div>
   <div class="desc">
     条消息<br>
-    这不是社交<br>
-    是长期投入
+    如果不是在乎，没有人会说这么多话
   </div>
-</section>
+</div>
 
-<!-- 年度 -->
-<section class="page">
-  <div class="title">年度回顾</div>
-  <div class="divider"></div>
-  <div class="desc">
-    <strong>2022</strong><br>
-    一切发生得很自然<br><br>
-
-    <strong>2023</strong><br>
-    我们最热烈的一年<br>
-    情绪不加掩饰<br><br>
-
-    <strong>2024</strong><br>
-    频率下降<br>
-    但稳定上升<br><br>
-
-    <strong>2025</strong><br>
-    还在继续
-  </div>
-</section>
-
-<!-- 声音 -->
-<section class="page">
-  <div class="big" id="voiceTime">0</div>
+<div class="section">
+  <div class="number" id="voiceTime">0</div>
   <div class="desc">
     的声音<br>
-    在某些夜晚<br>
-    我们选择直接听见彼此
+    有些情绪，只有听得到
   </div>
-</section>
+</div>
 
-<!-- 高光 -->
-<section class="page">
-  <div class="title">高光时刻</div>
-  <div class="big">2023-02-14</div>
+<div class="section">
+  <div class="number">126</div>
   <div class="desc">
-    那一天<br>
-    我们留下了最密集的痕迹
+    次通话<br>
+    我们选择了彼此的即时存在
   </div>
-</section>
+</div>
 
-<!-- 结论 -->
-<section class="page">
-  <div class="desc" style="font-size:18px;">
-    综合所有数据<br><br>
-    本报告得出结论<br><br>
+<div class="section">
+  <div class="label">有一天，我们聊得特别多</div>
+  <div class="number">2023-02-14</div>
+  <div class="desc">
+    那天发生了什么已经不重要了<br>
+    重要的是，我们在
+  </div>
+</div>
+
+<div class="section">
+  <div class="desc" style="font-size:16px; opacity:0.9;">
+    这些只是数据<br><br>
+    但它们证明了一件事<br><br>
     <strong>
-      这不是偶然联系<br>
-      而是长期选择
+      我们曾经<br>
+      很认真地<br>
+      选择过彼此
     </strong>
   </div>
-  <div class="hint">
-    报告到此结束<br>
-    但故事没有
-  </div>
-</section>
+</div>
+
+<div class="hint">
+  如果你看到这里<br>
+  那你大概已经知道<br>
+  我为什么要做这个
+</div>
 
 <script>
-/* 数据 */
 const data = {
   startDate: "2022-05-01",
   endDate: "2025-12-01",
@@ -166,45 +124,32 @@ const data = {
   voiceSeconds: 54230
 };
 
-/* 天数 */
-const days = Math.floor(
-  (new Date(data.endDate) - new Date(data.startDate)) /
-  (1000*60*60*24)
-);
+const start = new Date(data.startDate);
+const end = new Date(data.endDate);
+const days = Math.floor((end - start) / (1000 * 60 * 60 * 24));
 
-function animate(id, end) {
-  let cur = 0;
-  const el = document.getElementById(id);
-  const step = Math.ceil(end / 60);
-  const timer = setInterval(() => {
-    cur += step;
-    if (cur >= end) {
-      cur = end;
-      clearInterval(timer);
+function animateValue(id, start, end, duration) {
+  const range = end - start;
+  let startTime = null;
+  function step(timestamp) {
+    if (!startTime) startTime = timestamp;
+    const progress = Math.min((timestamp - startTime) / duration, 1);
+    document.getElementById(id).innerText =
+      Math.floor(progress * range + start);
+    if (progress < 1) {
+      requestAnimationFrame(step);
     }
-    el.innerText = cur;
-  }, 30);
+  }
+  requestAnimationFrame(step);
 }
 
-animate("days", days);
-animate("totalMessages", data.totalMessages);
+animateValue("days", 0, days, 1800);
+animateValue("totalMessages", 0, data.totalMessages, 1800);
 
-/* 语音 */
-const h = Math.floor(data.voiceSeconds / 3600);
-const m = Math.floor((data.voiceSeconds % 3600) / 60);
+const hours = Math.floor(data.voiceSeconds / 3600);
+const minutes = Math.floor((data.voiceSeconds % 3600) / 60);
 document.getElementById("voiceTime").innerText =
-  h + " 小时 " + m + " 分钟";
-
-/* 爱心生成（低频） */
-setInterval(() => {
-  const heart = document.createElement("div");
-  heart.className = "heart";
-  heart.innerText = "❤";
-  heart.style.left = Math.random() * 100 + "vw";
-  heart.style.animationDuration = (12 + Math.random() * 8) + "s";
-  document.body.appendChild(heart);
-  setTimeout(() => heart.remove(), 20000);
-}, 2500);
+  hours + " 小时 " + minutes + " 分钟";
 </script>
 
 </body>
